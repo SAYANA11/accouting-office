@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List of Jobs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="antialiased bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+  <div id="app-layout">
+    <div class="min-h-screen flex">
+      <main class="flex-1 p-4 md:p-6 overflow-x-hidden lg:ml-64 mt-16">
+        <div class="max-w-full mx-auto px-2 md:px-4 lg:px-8">
+
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-emerald-700 dark:text-emerald-400">Projects</h1>
+              <p class="text-sm text-gray-500 dark:text-gray-400">All projects overview — <span id="jobCount">0</span> jobs</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+              <div class="flex items-center gap-2">
+                <label class="text-sm text-gray-500 dark:text-gray-300 font-medium whitespace-nowrap">Sort by</label>
+                <select id="sort-by" class="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 shadow-sm focus:ring-2 focus:ring-emerald-500">
+                  <option value="newest">Newest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="nearest_due">Nearest Due Date</option>
+                </select>
+              </div>
+              <div class="relative flex-1 sm:flex-none">
+                <input id="search-input" type="text" placeholder="Search projects..." class="w-full sm:w-64 pl-10 pr-4 py-2 rounded-xl border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 shadow-sm focus:ring-2 focus:ring-emerald-500">
+                <svg class="w-5 h-5 absolute top-2.5 left-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="soft-card rounded-2xl p-4 md:p-6 mb-6 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+              <div>
+                <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">Status</label>
+                <select id="filter-status" class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700">
+                  <option value="">All Statuses</option>
+                  <option>Completed</option>
+                  <option>In Progress</option>
+                  <option>Pending</option>
+                  <option>Delayed</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">City</label>
+                <select id="filter-city" class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700">
+                  <option value="">All Cities</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">Department</label>
+                <select id="filter-dept" class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700">
+                  <option value="">All Departments</option>
+                </select>
+              </div>
+              <div>
+                <button id="clear-filters" class="w-full px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                  Clear Filters
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jobs Table -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+            <div class="overflow-x-auto">
+              <table class="min-w-full">
+                <thead class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white">
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">ID</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">Job Title</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">Client</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">Department</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">Status</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">Due Date</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">Prof Fee</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="jobs-tbody" class="divide-y divide-gray-100 dark:divide-gray-700"></tbody>
+              </table>
+            </div>
+            <!-- Pagination -->
+            <div class="px-4 py-3 bg-gray-50 dark:bg-gray-900/50 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-gray-200 dark:border-gray-700">
+              <span id="pagination-info" class="text-xs text-gray-500 dark:text-gray-400"></span>
+              <div id="pagination-controls" class="flex gap-1"></div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Job Modal -->
+  <div id="editJobModal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center p-4 animate-fadeIn">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto animate-scaleIn">
+      <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white">Edit Job</h3>
+          <button onclick="closeEditModal()" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+      <form id="editJobForm" class="px-6 py-5 space-y-4">
+        <input type="hidden" id="edit-job-id">
+        <div>
+          <label class="block text-sm font-medium mb-1">Job Title</label>
+          <input type="text" id="edit-job-title" class="w-full px-4 py-2.5 border rounded-xl bg-white dark:bg-neutral-800 text-sm focus:ring-2 focus:ring-emerald-500" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Client</label>
+          <input type="text" id="edit-client-name" class="w-full px-4 py-2.5 border rounded-xl bg-white dark:bg-neutral-800 text-sm focus:ring-2 focus:ring-emerald-500" required>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Status</label>
+            <select id="edit-status" class="w-full px-4 py-2.5 border rounded-xl bg-white dark:bg-neutral-800 text-sm focus:ring-2 focus:ring-emerald-500">
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+              <option>Delayed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Prof Fee (₱)</label>
+            <input type="number" id="edit-prof-fee" class="w-full px-4 py-2.5 border rounded-xl bg-white dark:bg-neutral-800 text-sm focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Due Date</label>
+          <input type="date" id="edit-due-date" class="w-full px-4 py-2.5 border rounded-xl bg-white dark:bg-neutral-800 text-sm focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div class="flex gap-3 justify-end pt-4">
+          <button type="button" onclick="closeEditModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium transition-colors">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>

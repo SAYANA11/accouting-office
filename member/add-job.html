@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Job — Member</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{}}}</script>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="scroll-smooth antialiased bg-[oklch(97%_0.001_106.424)] dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-16 p-6 transition-colors duration-300">
+        <div class="max-w-2xl mx-auto">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2d5a2d] to-[#63A45E] flex items-center justify-center shadow-lg">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Create Job</h1>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Submit a new job request</p>
+            </div>
+          </div>
+
+          <div class="bg-white/70 dark:bg-neutral-800/70 backdrop-blur-md rounded-2xl shadow-xl p-6">
+            <form id="addJobForm" class="space-y-5">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs text-gray-400">Next Job ID: <strong id="nextJobId" class="text-[#2d5a2d] dark:text-emerald-400">—</strong></span>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Job Title *</label>
+                <input id="job_title" type="text" required class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent"/>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Processing</label>
+                  <select id="processing_name" class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Department</label>
+                  <select id="department" class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Client Name *</label>
+                <input id="client_name" type="text" required class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent"/>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City</label>
+                  <select id="city" class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Agency</label>
+                  <select id="agency" class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Prof Fee (₱)</label>
+                  <input id="prof_fee" type="number" min="0" step="1000" class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500"/>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Due Date *</label>
+                  <input id="due_date" type="date" required class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500"/>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Notes</label>
+                <textarea id="notes" rows="3" class="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full bg-gradient-to-r from-[#2d5a2d] to-[#63A45E] text-white py-3 rounded-xl hover:shadow-lg transition-all font-semibold text-sm">
+                Submit Job Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/add-job.js"></script>
+</body>
+</html>

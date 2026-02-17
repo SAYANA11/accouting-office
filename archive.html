@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive - Deleted Jobs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="antialiased bg-[oklch(97%_0.001_106.424)] dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-16 p-4 md:p-6 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto">
+
+          <!-- Header -->
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-400 to-rose-600 flex items-center justify-center shadow-lg">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/><path d="M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6"/><path d="M10 11v6M14 11v6"/><path d="M5 6l1-2h12l1 2"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Archive</h1>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Deleted/archived jobs can be restored from here</p>
+            </div>
+          </div>
+
+          <!-- Archive Table -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+            <div class="overflow-x-auto">
+              <table class="min-w-full">
+                <thead class="bg-gradient-to-r from-red-400 to-rose-500 text-white">
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase">ID</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Job Title</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Client</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Status</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="archive-tbody" class="divide-y divide-gray-100 dark:divide-gray-700"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="archive-empty" class="hidden text-center py-16 mt-4">
+            <svg class="w-16 h-16 mx-auto mb-4 text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">Archive is Empty</h3>
+            <p class="text-gray-500">No archived jobs</p>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/archive.js"></script>
+</body>
+</html>

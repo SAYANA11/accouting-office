@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List of Projects</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="antialiased bg-[oklch(97%_0.001_106.424)] dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-16 p-4 md:p-6 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto">
+
+          <!-- Header -->
+          <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h6l2 3h10v11H3V5z"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">List of Projects</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Browse jobs organized by folders</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Alert -->
+          <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-6 mb-6">
+            <div class="flex gap-3">
+              <svg class="w-6 h-6 text-blue-600 dark:text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <h3 class="font-semibold text-blue-900 dark:text-blue-100 mb-1">Project Folder View</h3>
+                <p class="text-sm text-blue-800 dark:text-blue-200">This view groups jobs by their project folders for easier organization. Click any folder to view jobs within that project.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Folders Grid -->
+          <div id="folders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/list-folder.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class'}</script>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .soft-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .scroll-area::-webkit-scrollbar { height: 10px; }
+    .scroll-area::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-20 p-4 md:p-6 overflow-x-hidden transition-colors duration-300">
+      <div class="max-w-full mx-auto px-2 md:px-4 lg:px-8">
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-emerald-700 dark:text-emerald-400">Projects</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400">All projects overview</p>
+          </div>
+
+          <!-- Sort & Search -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+            <div class="flex items-center gap-2">
+              <label class="text-sm text-gray-500 dark:text-gray-300 font-medium whitespace-nowrap">Sort by</label>
+              <select id="sort-by" class="flex-1 sm:flex-none px-3 py-2 rounded-xl border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 shadow-sm focus:ring-2 focus:ring-emerald-500">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+              </select>
+            </div>
+            <div class="relative flex-1 sm:flex-none">
+              <input id="search-input" type="text" placeholder="Search projects..."
+                class="w-full sm:w-64 pl-10 pr-4 py-2 rounded-xl border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 shadow-sm focus:ring-2 focus:ring-emerald-500" />
+              <svg class="w-5 h-5 absolute top-2.5 left-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Form -->
+        <form id="filter-form" class="soft-card rounded-2xl p-4 md:p-6 mb-6 md:mb-8 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-wrap gap-4 md:gap-5 items-end">
+
+            <!-- City -->
+            <div class="w-full xl:w-44 relative">
+              <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">City</label>
+              <button type="button" id="city-dropdown-btn"
+                class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 text-left flex justify-between items-center">
+                <span id="city-dropdown-label" class="truncate">Select Cities</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- Agency -->
+            <div class="w-full xl:w-44 relative">
+              <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">Agency</label>
+              <button type="button" id="agency-dropdown-btn"
+                class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 text-left flex justify-between items-center">
+                <span id="agency-dropdown-label" class="truncate">Select Agencies</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- Department -->
+            <div class="w-full xl:w-44 relative">
+              <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">Department</label>
+              <button type="button" id="department-dropdown-btn"
+                class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 text-left flex justify-between items-center">
+                <span id="department-dropdown-label" class="truncate">Select Departments</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- Status -->
+            <div class="w-full xl:w-44 relative">
+              <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">Status</label>
+              <button type="button" id="status-dropdown-btn"
+                class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 text-left flex justify-between items-center">
+                <span id="status-dropdown-label" class="truncate">Select Status</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- Dates -->
+            <div class="flex flex-col md:flex-row gap-4 w-full">
+              <div class="w-full xl:w-44">
+                <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">From</label>
+                <input type="date" id="filter-start" class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700" />
+              </div>
+              <div class="w-full xl:w-44">
+                <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">To</label>
+                <input type="date" id="filter-due" class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700" />
+              </div>
+              <div class="w-full xl:w-44">
+                <label class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1 block">Due Date</label>
+                <input type="date" id="filter-completed" class="w-full px-3 py-2 rounded-lg border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700" />
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="w-full sm:col-span-2 lg:col-span-3 xl:ml-auto flex flex-col sm:flex-row items-stretch gap-3">
+              <button type="button" id="filter-reset" class="flex-1 sm:flex-none px-6 md:px-8 py-2 rounded-xl text-sm font-medium bg-yellow-500 text-white shadow-md hover:bg-yellow-600 hover:shadow-lg transition">Reset</button>
+              <button type="button" id="filter-apply" class="flex-1 sm:flex-none px-6 md:px-8 py-2 rounded-xl text-sm font-medium bg-emerald-600 text-white shadow-md hover:bg-emerald-700 hover:shadow-lg transition">Apply</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Dropdown Panels (positioned absolutely, outside soft-card for stacking) -->
+        <div id="city-dropdown" class="hidden absolute z-50 mt-1 w-56 bg-white dark:bg-gray-800 border dark:border-neutral-700 rounded-lg shadow-lg max-h-48 overflow-auto">
+          <div id="filter-city" class="p-2 flex flex-col gap-1 text-sm"></div>
+        </div>
+        <div id="agency-dropdown" class="hidden absolute z-50 mt-1 w-56 bg-white dark:bg-gray-800 border dark:border-neutral-700 rounded-lg shadow-lg max-h-48 overflow-auto">
+          <div id="filter-agency" class="p-2 flex flex-col gap-1 text-sm"></div>
+        </div>
+        <div id="department-dropdown" class="hidden absolute z-50 mt-1 w-56 bg-white dark:bg-gray-800 border dark:border-neutral-700 rounded-lg shadow-lg max-h-48 overflow-auto">
+          <div id="filter-department" class="p-2 flex flex-col gap-1 text-sm"></div>
+        </div>
+        <div id="status-dropdown" class="hidden absolute z-50 mt-1 w-44 bg-white dark:bg-gray-800 border dark:border-neutral-700 rounded-lg shadow-lg max-h-48 overflow-auto">
+          <div id="filter-status" class="p-2 flex flex-col gap-1 text-sm"></div>
+        </div>
+
+        <!-- Project List -->
+        <div class="soft-card rounded-2xl p-4 dark:bg-gray-800">
+          <!-- Table Header (desktop only) -->
+          <div class="hidden md:grid grid-cols-12 gap-4 text-sm font-medium text-gray-600 dark:text-gray-300 px-4 py-3 border-b dark:border-neutral-700">
+            <div class="col-span-1 text-center">Job ID</div>
+            <div class="col-span-2">Name</div>
+            <div class="col-span-1 text-center">Status</div>
+            <div class="col-span-2">Client Name</div>
+            <div class="col-span-2">Members</div>
+            <div class="col-span-1 text-center">Start Date</div>
+            <div class="col-span-1 text-center">Due Date</div>
+            <div class="col-span-1 text-center">Completion Days</div>
+            <div class="col-span-1 text-right">Action</div>
+          </div>
+
+          <!-- Project Rows -->
+          <div id="projects-container" class="space-y-3 mt-3 scroll-area max-h-[60vh] overflow-auto p-2"></div>
+        </div>
+
+        <!-- Result Count -->
+        <div class="mt-6 flex justify-between items-center">
+          <div class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+            Showing <span id="result-count" class="text-emerald-600"><b>0</b></span> results
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>

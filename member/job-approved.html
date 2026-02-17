@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Approved Jobs — Member</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{}}}</script>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="antialiased bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300 min-h-screen">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-16 p-6">
+        <!-- Header -->
+        <div class="max-w-6xl mx-auto mb-6">
+          <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-100">Approved Jobs</h1>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+            Jobs you created that have been approved by admin
+          </p>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div id="approved-grid" class="max-w-6xl mx-auto grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <!-- Empty State -->
+        <div id="approved-empty" class="hidden max-w-6xl mx-auto col-span-full flex flex-col items-center justify-center py-16 text-center">
+          <svg class="w-24 h-24 text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Approved Jobs Yet</h3>
+          <p class="text-gray-600 dark:text-gray-400 mb-6">
+            You don't have any approved jobs that you created yet.
+          </p>
+          <a href="add-job.html" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors duration-200">
+            Create New Job
+          </a>
+        </div>
+
+        <!-- Pagination -->
+        <div id="approved-pagination" class="max-w-6xl mx-auto hidden mt-8 flex justify-center items-center gap-2"></div>
+      </main>
+    </div>
+  </div>
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/job-approved.js"></script>
+</body>
+</html>

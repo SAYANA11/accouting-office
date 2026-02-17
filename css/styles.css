@@ -1,0 +1,115 @@
+/* =============================================================================
+   CUSTOM STYLES — Admin Demo
+   =============================================================================
+   Supplements Tailwind CDN. Only styles that can't be expressed as utility 
+   classes go here.
+   ============================================================================= */
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar { height: 8px; width: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 999px; }
+  .dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); }
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(156,163,175,0.5); border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(156,163,175,0.7); }
+.dark .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(75,85,99,0.5); }
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.7; }
+}
+
+.animate-fadeIn  { animation: fadeIn  0.2s ease-out; }
+.animate-scaleIn { animation: scaleIn 0.3s ease-out; }
+.animate-slideUp { animation: slideUp 0.35s ease-out; }
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+/* ─── Glass card ──────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.dark .glass-card {
+  background: rgba(30,30,30,0.7);
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* ─── Soft card hover ─────────────────────────────────────────────────────── */
+.soft-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+.soft-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* ─── Status dot pulse ────────────────────────────────────────────────────── */
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.completed  { background: #10b981; }
+.status-dot.in-progress { background: #3b82f6; animation: pulse-soft 2s infinite; }
+.status-dot.pending    { background: #f59e0b; }
+.status-dot.delayed    { background: #ef4444; animation: pulse-soft 1.5s infinite; }
+
+/* ─── Table row hover ─────────────────────────────────────────────────────── */
+.table-row-hover {
+  transition: background-color 0.15s ease;
+}
+.table-row-hover:hover {
+  background-color: rgba(0,0,0,0.03);
+}
+.dark .table-row-hover:hover {
+  background-color: rgba(255,255,255,0.04);
+}
+
+/* ─── Modal overlay ───────────────────────────────────────────────────────── */
+.modal-overlay {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* ─── Gradient text ───────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #10b981, #059669);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Smooth transitions ──────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* ─── Priority badges ─────────────────────────────────────────────────────── */
+.priority-high   { border-left: 4px solid #ef4444; }
+.priority-normal { border-left: 4px solid #3b82f6; }
+.priority-low    { border-left: 4px solid #6b7280; }
+
+/* ─── Chart container responsive ──────────────────────────────────────────── */
+.chart-container {
+  position: relative;
+  width: 100%;
+}

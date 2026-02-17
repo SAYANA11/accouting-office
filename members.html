@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List of Users</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="antialiased bg-[oklch(97%_0.001_106.424)] dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-16 md:mt-5 p-3 sm:p-6 transition-colors duration-300 overflow-x-hidden">
+        <div class="max-w-6xl mt-4 sm:mt-16 mx-auto bg-gradient-to-br from-white via-white to-gray-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 backdrop-blur-md p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-xl border border-gray-200/50 dark:border-gray-700/50 hover:shadow-2xl transition-all duration-300">
+
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 sm:mb-8 pb-4 border-b-2">
+            <div class="flex items-center gap-3 mb-4 md:mb-0">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">List of Users</h1>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Manage and view all member profiles</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-lg border border-green-200 dark:border-green-800">
+              <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span id="memberCount" class="text-sm font-semibold text-green-700 dark:text-green-300">0 Members</span>
+            </div>
+          </div>
+
+          <!-- Search -->
+          <div class="mb-6">
+            <div class="relative max-w-md">
+              <input id="member-search" type="text" placeholder="Search members..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm bg-white dark:bg-gray-800 dark:border-neutral-700 shadow-sm focus:ring-2 focus:ring-green-500">
+              <svg class="w-5 h-5 absolute top-2.5 left-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            </div>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+            <table class="min-w-full border-collapse">
+              <thead class="bg-gradient-to-r from-green-500 to-emerald-600 text-white">
+                <tr>
+                  <th class="px-6 py-4 text-left font-semibold text-sm uppercase tracking-wider">ID Number</th>
+                  <th class="px-6 py-4 text-left font-semibold text-sm uppercase tracking-wider">Username</th>
+                  <th class="px-6 py-4 text-left font-semibold text-sm uppercase tracking-wider">Full Name</th>
+                  <th class="px-6 py-4 text-left font-semibold text-sm uppercase tracking-wider">Phone</th>
+                  <th class="px-6 py-4 text-left font-semibold text-sm uppercase tracking-wider">Performance</th>
+                  <th class="px-6 py-4 text-left font-semibold text-sm uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-tbody" class="divide-y divide-gray-100 dark:divide-gray-700"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Cards -->
+          <div id="members-cards" class="md:hidden space-y-3"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- User Detail Modal -->
+  <div id="userDetailModal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center p-4 animate-fadeIn">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full animate-scaleIn">
+      <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white">User Profile</h3>
+          <button onclick="document.getElementById('userDetailModal').classList.add('hidden')" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="userDetailContent" class="px-6 py-5"></div>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/members.js"></script>
+</body>
+</html>

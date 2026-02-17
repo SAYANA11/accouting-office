@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Active Jobs — Member</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{}}}</script>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="antialiased bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-20 p-6 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto mb-6">
+          <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-100">Active Jobs</h1>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+            Approved jobs assigned to you that are currently in progress or delayed.
+          </p>
+        </div>
+
+        <!-- Search -->
+        <div class="max-w-6xl mx-auto mb-6">
+          <div class="relative w-full sm:w-80">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <input id="active-search" type="search" placeholder="Quick search…"
+              class="block w-full rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 pl-12 pr-4 py-3 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent shadow-sm hover:shadow-md transition-all duration-200"/>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="active-grid" class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="active-empty" class="hidden max-w-6xl mx-auto text-center py-16 text-gray-400">
+          <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <p class="text-lg font-medium">No active jobs at the moment</p>
+          <p class="text-sm mt-1">All your jobs have been completed or are pending</p>
+        </div>
+
+        <!-- Pagination -->
+        <div id="active-pagination" class="max-w-6xl mx-auto hidden flex justify-center items-center mt-8 gap-2"></div>
+      </main>
+    </div>
+  </div>
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/active-jobs.js"></script>
+</body>
+</html>

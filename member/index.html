@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Member</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{}}}</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="scroll-smooth antialiased bg-[oklch(97%_0.001_106.424)] dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen">
+  <div id="app-layout">
+    <div class="flex-1 min-h-screen lg:pl-64">
+      <main class="flex-1 mt-16 p-6 transition-colors duration-300">
+
+        <!-- ═══ Top Summary Cards ═══ -->
+        <section id="summary-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+          <!-- Populated by JS -->
+        </section>
+
+        <!-- ═══ Date Filter ═══ -->
+        <section class="mb-6">
+          <div class="bg-white/80 dark:bg-neutral-800/70 backdrop-blur-md rounded-2xl shadow-xl p-4">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto">
+              <div class="flex-1 w-full sm:w-auto">
+                <label for="dashboardFromDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">📅 From Date</label>
+                <input type="date" id="dashboardFromDate" class="w-full px-4 py-3 text-sm bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-emerald-500 text-gray-900 dark:text-gray-100 shadow-sm">
+              </div>
+              <div class="flex-1 w-full sm:w-auto">
+                <label for="dashboardToDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">📅 To Date</label>
+                <input type="date" id="dashboardToDate" class="w-full px-4 py-3 text-sm bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-emerald-500 text-gray-900 dark:text-gray-100 shadow-sm">
+              </div>
+              <div class="flex items-end w-full sm:w-auto">
+                <button id="resetDashboardDates" class="w-full sm:w-auto px-6 py-3 text-sm font-medium text-white bg-gray-600 dark:bg-gray-700 rounded-xl hover:bg-gray-700 dark:hover:bg-gray-600 transition-all shadow-sm mt-6">
+                  🔄 Reset to This Month
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Chart + Deadlines Row ═══ -->
+        <section class="grid grid-cols-1 lg:grid-cols-[1.2fr_1.8fr] gap-6">
+          <!-- Status Distribution Doughnut -->
+          <div class="bg-white/70 dark:bg-neutral-800/70 backdrop-blur-md rounded-2xl shadow-xl p-6 flex flex-col items-center transition-transform duration-300 hover:scale-[1.02] hover:shadow-2xl">
+            <div class="w-full mb-4">
+              <h3 class="text-lg font-semibold flex items-center gap-2 text-gray-800 dark:text-gray-100">
+                <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Job Status Distribution
+              </h3>
+              <p id="statusDateRange" class="text-sm text-gray-600 dark:text-gray-400 ml-7">(This Month)</p>
+            </div>
+            <div class="w-full max-w-[380px] h-[380px]">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Upcoming Deadlines -->
+          <div class="bg-white/70 dark:bg-neutral-800/70 backdrop-blur-md rounded-2xl shadow-xl p-4 sm:p-6 transition-transform duration-300 hover:scale-[1.02] hover:shadow-2xl">
+            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-800 dark:text-gray-100">
+              <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              Upcoming Deadlines (This Month)
+            </h3>
+            <div id="deadlines-container" class="max-h-[450px] overflow-y-auto custom-scrollbar"></div>
+          </div>
+        </section>
+
+        <!-- ═══ Trend Chart ═══ -->
+        <section class="max-w-6xl mx-auto mt-6 mb-8">
+          <div class="bg-white/70 dark:bg-neutral-800/70 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-[1.02] hover:shadow-2xl">
+            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-800 dark:text-gray-100">
+              <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+              Job Creation Trend (Past 10 Months)
+            </h3>
+            <div class="bg-gray-50/50 dark:bg-neutral-900/50 rounded-xl p-4 border border-gray-200/50 dark:border-neutral-700/50">
+              <canvas id="trendChart" class="w-full" style="height:320px"></canvas>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
